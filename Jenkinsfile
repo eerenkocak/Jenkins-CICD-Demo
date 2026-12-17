@@ -39,7 +39,7 @@ pipeline {
                         # İlk deploy ve sonraki Rolling Update işlemleri
                         sed "s|IMAGE_PLACEHOLDER|$IMAGE|g" kubernetes/deployment.yml | kubectl apply -f -
                         kubectl apply -f kubernetes/service.yml
-                        kubectl rollout status deployment/jenkins-demo-app -n devops-egitim --timeout=30s
+                        kubectl rollout status deployment/jenkins-demo-app -n devops-egitim --timeout=300s
                     '''
                 }
             }
